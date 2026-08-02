@@ -32,9 +32,18 @@ JerryBoree is a day-care for characters. It loads its world from a configuration
 - **Ownership is explicit** — every structure owns and frees exactly what it allocated, verified against the reference output.
 - **Layered on itself** — `MultiValueHashTable` is built from `HashTable`, which is built from `LinkedList` and `KeyValuePair`.
 
+## Build and run
 
----
+```bash
+make                    # builds JerryBoree and the three test binaries
+./JerryBoree <hash_table_size> <configuration_file.txt>
+```
 
-## Source code
+Regression check against the reference output:
 
-The full source lives in a private repository, since this was submitted coursework and the assignment is still in rotation at the university. **I am happy to grant read access on request** — send me a note on [LinkedIn](https://www.linkedin.com/in/shaysilversmith) and I will add you as a collaborator.
+```bash
+bash run_with_bsh.sh
+diff my_output.txt inputAndOutputToCompare.txt
+```
+
+`ReadMe.txt` contains the original Hebrew submission notes.
